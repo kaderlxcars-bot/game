@@ -1,26 +1,14 @@
- Build APK
-on: [push, workflow_dispatch]
-jobs:
-  android:
-    runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup
-        run: |
-          mkdir -p ~/.local/share/godot/export_templates ~/.config
-          mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
-          cp -r /root/.config/godot ~/.config/
-      - name: Export
-        run: |
-          unzip -o game.zip -d game
-          mkdir -p game/build
-          cd game
-          godot --headless --import
-          godot --headless --export-debug "Android" build/game.apk
-          test -f build/game.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lowpoly-driver-apk
-          path: game/build/game.apk
+{
+"name": "Build APK",
+"on": ["push", "workflow_dispatch"],
+"jobs": {"android": {
+"runs-on": "ubuntu-latest",
+"container": {"image": "barichello/godot-ci:4.3"},
+"steps": [
+{"uses": "actions/checkout@v4"},
+{"run": "mkdir -p ~/.local/share/godot/export_templates ~/.config && mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/ && cp -r /root/.config/godot ~/.config/"},
+{"run": "unzip -o game.zip -d game && mkdir -p game/build && cd game && godot --headless --import && godot --headless --export-debug 'Android' build/game.apk && test -f build/game.apk"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "lowpoly-driver-apk", "path": "game/build/game.apk"}}
+]
+}}
+}
